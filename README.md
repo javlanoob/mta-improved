@@ -1,17 +1,45 @@
-# Pizazz Points
+# MTA Improved
 
-Puts your Mage Training Arena points in a normal RuneLite overlay, and takes the arena's own points
-box off the screen.
+Puts your Mage Training Arena points in a normal RuneLite box instead of the arena's own one.
 
-- All four rooms in one box, wherever you are in the arena, instead of only the room you are standing
-  in.
-- Set it to count down to what you are saving for: tick the rewards you want and each room says how
-  many points it is still short of them. The count turns green once a room has enough.
-- Or show both, as points you have out of points you need.
-- The game's own box is hidden while the overlay is up. The alchemist's room keeps its cupboard list,
-  since that shares the box with the points.
-- The overlay only shows inside the arena unless you ask for it anywhere.
+The overlay shows the room you are playing, the same as the game's box does, and all four rooms
+while you are stood in the entrance hall. Away from the arena it stays out of the way.
 
-Ticking several rewards counts them all together, so working up through the wand tiers one at a time
-is a matter of ticking each of them. The runes the arena also sells cost a point or two and are
-bought with what is left over, so they are not listed.
+"In a room" sets whether a room lists itself, all four, or nothing. "Short names & icons" cuts each
+room's name down to Tele, Alch, Ench and Grave and puts icons where the names would be, for a box that takes up next
+to nothing.
+
+## Saving for
+
+Tick the rewards you are working towards and the box can count what the whole lot costs rather than
+what you have:
+
+* **Points** is what you have, which is what the game shows.
+* **Needed** is how many points are still to go in each room, turning green once you have enough.
+* **Both** reads as what you have out of what you need.
+
+The number itself is coloured by how far along it is, red through yellow to green, once anything is
+ticked.
+
+## The telekinetic theatre
+
+Every fifth maze solved pays a bonus, so the box counts how far along that run of five you are and
+turns the count green on the maze that pays it.
+
+## The enchantment chamber
+
+The shape worth the bonus is named on a "Bonus" line, or shown as its icon in that line's place
+under short names & icons.
+
+## The alchemist's room
+
+The arena keeps that room's cupboard table in the same box as its points, so the overlay takes the
+table over as well: what each item pays, best paying first, and the item the game is pointing its
+arrow at, which casts without runes, in green with a green arrow of its own pointing at it. Under short names & icons each item is its own icon
+instead of its name.
+
+## The game's box
+
+The arena's own points box is taken off the screen by default, along with the theatre's count of
+mazes solved and the chamber's bonus shape, since the overlay says those too. Turn it off under
+"Hide the game's box" to have the game's boxes back.

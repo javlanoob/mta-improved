@@ -1,18 +1,28 @@
-package com.pizazzpoints;
+package com.mtaimproved;
 
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.ConfigSection;
 
-@ConfigGroup("pizazzpoints")
-public interface PizazzPointsConfig extends Config
+@ConfigGroup(MtaImprovedConfig.GROUP)
+public interface MtaImprovedConfig extends Config
 {
+	String GROUP = "mtaimproved";
+
 	enum Display
 	{
 		POINTS,
 		NEEDED,
 		BOTH
+	}
+
+	/** What the overlay lists while the player is in one of the four rooms. */
+	enum Rooms
+	{
+		CURRENT,
+		ALL,
+		NONE
 	}
 
 	@ConfigSection(
@@ -35,25 +45,47 @@ public interface PizazzPointsConfig extends Config
 	}
 
 	@ConfigItem(
-		keyName = "hideGameBox",
-		name = "Hide the game's box",
-		description = "Takes the arena's own points box off the screen, since the overlay says the same",
+		keyName = "rooms",
+		name = "In a room",
+		description = "Whether a room lists itself, the way the game's box does, all four, or nothing at all",
 		position = 2
 	)
-	default boolean hideGameBox()
+	default Rooms rooms()
+	{
+		return Rooms.CURRENT;
+	}
+
+	@ConfigItem(
+		keyName = "shortLabels",
+		name = "Short names & icons",
+		description = "Cuts each room's name down to a few letters and writes the alchemist's items and the shape to enchant as their icons, for a box that takes up next to no room",
+		position = 3
+	)
+	default boolean shortLabels()
+	{
+		return false;
+	}
+
+	@ConfigItem(
+		keyName = "alchemyItems",
+		name = "Alchemist's items",
+		description = "Lists what each cupboard item pays, best first, with the one that casts free in green",
+		position = 5
+	)
+	default boolean alchemyItems()
 	{
 		return true;
 	}
 
 	@ConfigItem(
-		keyName = "showOutsideArena",
-		name = "Show anywhere",
-		description = "Keeps the overlay up away from the arena as well as inside it",
-		position = 3
+		keyName = "hideGameBox",
+		name = "Hide the game's box",
+		description = "Takes the arena's own points box off the screen, since the overlay says the same",
+		position = 6
 	)
-	default boolean showOutsideArena()
+	default boolean hideGameBox()
 	{
-		return false;
+		return true;
 	}
 
 	@ConfigItem(

@@ -1,4 +1,4 @@
-package com.pizazzpoints;
+package com.mtaimproved;
 
 /**
  * What the arena sells, and what each of its rooms charges for it. The runes it also sells cost a
@@ -48,7 +48,7 @@ enum Reward
 	 * Whether this is one of the rewards being saved towards. Asked of each of them in turn rather
 	 * than looked up, since what the settings hold is a tick box per reward.
 	 */
-	boolean chosen(PizazzPointsConfig config)
+	boolean chosen(MtaImprovedConfig config)
 	{
 		switch (this)
 		{
