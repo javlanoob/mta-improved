@@ -143,17 +143,25 @@ public class MtaImprovedPlugin extends Plugin
 	@Override
 	protected void startUp()
 	{
-		reset();
 		overlayManager.add(overlay);
-		clientThread.invoke(this::update);
+		clientThread.invoke(() ->
+		{
+			reset();
+			update();
+		});
 	}
 
 	@Override
 	protected void shutDown()
 	{
 		overlayManager.remove(overlay);
-		clientThread.invoke(this::restoreBoxes);
-		reset();
+
+		// Together on the client thread, because resetting forgets which boxes there are to hand back
+		clientThread.invoke(() ->
+		{
+			restoreBoxes();
+			reset();
+		});
 	}
 
 	@Subscribe
